@@ -37,6 +37,7 @@ function getPortalUrl(): string {
 
 interface EncryptedLicensePayload {
   tier: LicenseTier;
+  email: string | null;
   licenseKey: string | null;
   instanceId: string | null;
   activatedAt: string | null;
@@ -63,6 +64,7 @@ const store = new Store<{ license: StoredLicenseRecord }>({
 
 const EMPTY_PAYLOAD: EncryptedLicensePayload = {
   tier: 'free',
+  email: null,
   licenseKey: null,
   instanceId: null,
   activatedAt: null,
@@ -146,6 +148,7 @@ export interface ProviderResult {
   ok: boolean;
   reachable: boolean;
   tier?: LicenseTier;
+  email?: string | null;
   instanceId?: string | null;
   error?: string;
 }
@@ -341,6 +344,7 @@ class StripeWorkerProvider implements LicenseProvider {
       const data = (await res.json().catch(() => ({}))) as {
         valid?: boolean;
         tier?: LicenseTier;
+        email?: string | null;
         instance_id?: string;
         error?: string;
       };
@@ -355,6 +359,7 @@ class StripeWorkerProvider implements LicenseProvider {
         ok: true,
         reachable: true,
         tier: data.tier || 'pro',
+        email: data.email || null,
         instanceId: data.instance_id || machineHash,
       };
     } catch {
@@ -374,6 +379,7 @@ class StripeWorkerProvider implements LicenseProvider {
       const data = (await res.json().catch(() => ({}))) as {
         valid?: boolean;
         tier?: LicenseTier;
+        email?: string | null;
         instance_id?: string;
         error?: string;
       };
@@ -388,6 +394,7 @@ class StripeWorkerProvider implements LicenseProvider {
         ok: true,
         reachable: true,
         tier: data.tier || 'pro',
+        email: data.email || null,
         instanceId: data.instance_id || instanceId,
       };
     } catch {
@@ -478,6 +485,7 @@ export function getLicenseState(): LicenseState {
 
   return {
     tier: effectiveTier,
+    email: payload.email || null,
     maskedKey: maskKey(payload.licenseKey),
     rawKeyForCopy: payload.licenseKey,
     instanceId: payload.instanceId,
@@ -531,6 +539,7 @@ export async function activateLicense(rawKey: string): Promise<{
     const devTier = DEV_TEST_KEYS[upperKey];
     writeStoredLicense({
       tier: devTier,
+      email: 'dev@capsify.app',
       licenseKey: upperKey,
       instanceId: `dev-${getMachineIdHash().slice(0, 8)}`,
       activatedAt: now.toISOString(),
@@ -555,6 +564,7 @@ export async function activateLicense(rawKey: string): Promise<{
       if (val.reachable && val.ok && val.tier) {
         writeStoredLicense({
           tier: val.tier,
+          email: val.email ?? existing.email ?? null,
           licenseKey: key,
           instanceId: val.instanceId || existing.instanceId,
           activatedAt: existing.activatedAt || now.toISOString(),
@@ -577,6 +587,7 @@ export async function activateLicense(rawKey: string): Promise<{
     if (res.reachable && res.ok && res.tier) {
       writeStoredLicense({
         tier: res.tier,
+        email: res.email ?? null,
         licenseKey: key,
         instanceId: res.instanceId || machineHash,
         activatedAt: now.toISOString(),
@@ -634,6 +645,7 @@ export async function refreshLicenseIfOnline(force = false): Promise<LicenseStat
       writeStoredLicense({
         ...payload,
         tier: res.tier,
+        email: res.email ?? payload.email ?? null,
         instanceId: res.instanceId || instanceId,
         lastVerifiedAt: now.toISOString(),
         offlineGraceUntil: addDaysIso(now, OFFLINE_GRACE_DAYS),

@@ -32,16 +32,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
 }) => {
   const tier = license?.tier ?? 'free';
 
-  const navItems: { id: NavTab; label: string; icon: React.ReactNode; disabled?: boolean; badge?: string }[] = [
+  const navItems: {
+    id: NavTab;
+    label: string;
+    icon: React.ReactNode;
+    badge?: string;
+  }[] = [
     { id: 'home', label: 'New Project', icon: <Home className="w-4 h-4" /> },
-    { id: 'editor', label: 'Editor', icon: <Film className="w-4 h-4" />, disabled: !hasMedia },
+    ...(hasMedia
+      ? [{ id: 'editor' as NavTab, label: 'Editor', icon: <Film className="w-4 h-4" /> }]
+      : []),
     {
       id: 'batch',
       label: 'Batch Mode',
       icon: <Layers className="w-4 h-4" />,
       badge: tier === 'pro' ? undefined : 'PRO',
     },
-    { id: 'settings', label: 'Settings', icon: <Settings className="w-4 h-4" /> },
   ];
 
   return (
@@ -67,14 +73,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
             return (
               <button
                 key={item.id}
-                disabled={item.disabled}
                 onClick={() => onSelectTab(item.id)}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                   isActive
                     ? 'bg-indigo-600 text-white shadow-sm'
-                    : item.disabled
-                      ? 'text-zinc-400 dark:text-zinc-600 cursor-not-allowed'
-                      : 'text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70'
+                    : 'text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800/70'
                 }`}
               >
                 <span className="flex items-center gap-2.5">
@@ -116,13 +119,28 @@ export const Sidebar: React.FC<SidebarProps> = ({
           )}
         </div>
 
-        <button
-          onClick={onToggleTheme}
-          className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-        >
-          <span>{theme === 'dark' ? 'Dark Mode' : 'Light Mode'}</span>
-          {theme === 'dark' ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
-        </button>
+        <div className="flex items-center justify-between gap-1.5">
+          <button
+            onClick={onToggleTheme}
+            className="flex-1 flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+          >
+            <span>{theme === 'dark' ? 'Dark Mode' : 'Light Mode'}</span>
+            {theme === 'dark' ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
+          </button>
+
+          <button
+            onClick={() => onSelectTab('settings')}
+            title="Settings"
+            aria-label="Open Settings"
+            className={`p-2 rounded-lg border transition-colors ${
+              activeTab === 'settings'
+                ? 'bg-indigo-600 text-white border-indigo-500'
+                : 'border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800'
+            }`}
+          >
+            <Settings className="w-4 h-4" />
+          </button>
+        </div>
       </div>
     </aside>
   );

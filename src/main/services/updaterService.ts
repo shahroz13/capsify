@@ -3,11 +3,19 @@ import { autoUpdater } from 'electron-updater';
 import { UpdateStatusPayload } from '../../shared/types';
 import log from '../utils/logger';
 
+const CURRENT_RELEASE_NOTES = `What's New in Capsify v${app.getVersion()}:
+• Video Effects (10 color & tone looks: Cinematic, Warm Golden, Cool Crisp, B&W Noir, Vivid Pop, Vintage, Dark Moody, High Contrast, Soft Bright)
+• Text Animation Effects & Video Effects organized in clean dropdown menus
+• Settings moved to a bottom-corner Gear icon; Editor tab appears automatically when a video is loaded
+• Activated license email now displayed in Settings > License
+• 0%–100% startup splash screen ("Developed by Sheri")
+• Silent background auto-updates (no setup wizard popups on update)`;
+
 let initialized = false;
-let latestReleaseNotes = '';
+let latestReleaseNotes = CURRENT_RELEASE_NOTES;
 
 export function getLatestReleaseNotes(): string {
-  return latestReleaseNotes;
+  return latestReleaseNotes || CURRENT_RELEASE_NOTES;
 }
 
 export function initAutoUpdater(getMainWindow: () => BrowserWindow | null): void {

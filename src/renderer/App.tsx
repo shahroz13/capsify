@@ -26,6 +26,7 @@ import { EditorView } from './components/EditorView';
 import { BatchView } from './components/BatchView';
 import { SettingsView } from './components/SettingsView';
 import { OnboardingModal } from './components/OnboardingModal';
+import { SplashScreen } from './components/SplashScreen';
 
 const SAMPLE_SEGMENTS: CaptionSegment[] = [
   {
@@ -116,7 +117,8 @@ export const App: React.FC = () => {
   const [batchItems, setBatchItems] = useState<BatchItem[]>([]);
   const [isBatchRunning, setIsBatchRunning] = useState(false);
 
-  // Onboarding, Recovery & Update toast
+  // Onboarding, Recovery, Splash & Update toast
+  const [showSplash, setShowSplash] = useState(true);
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [showRecoveryPrompt, setShowRecoveryPrompt] = useState(false);
   const [updateReady, setUpdateReady] = useState<UpdateStatusPayload | null>(null);
@@ -543,12 +545,8 @@ export const App: React.FC = () => {
     });
   };
 
-  if (!settings) {
-    return (
-      <div className="h-screen w-screen flex items-center justify-center bg-zinc-950 text-zinc-400 text-sm">
-        Loading Capsify...
-      </div>
-    );
+  if (showSplash || !settings) {
+    return <SplashScreen onComplete={() => setShowSplash(false)} />;
   }
 
   return (

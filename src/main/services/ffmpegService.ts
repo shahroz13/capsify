@@ -8,6 +8,7 @@ import {
   VideoMetadata,
 } from '../../shared/types';
 import { getFfmpegPath, getFfprobePath, getFontsDir, getTempDir } from '../utils/paths';
+import { getVideoEffect } from '../../shared/videoEffects';
 import { generateAss, generateSrt, generateVtt } from './subtitleService';
 
 const activeJobs = new Map<string, { proc: ChildProcess | null; cancelled: boolean }>();
@@ -249,7 +250,10 @@ export async function exportSubtitlesOrVideo(
         ? 'scale=trunc(iw/2)*2:trunc(ih/2)*2'
         : `scale=${targetW}:${targetH}:force_original_aspect_ratio=decrease,pad=${targetW}:${targetH}:(ow-iw)/2:(oh-ih)/2:black`;
 
-    const vf = `${scaleFilter},ass='${escapedAss}':fontsdir='${escapedFonts}'`;
+    const effectFilter = getVideoEffect(style.videoEffect).ffmpegFilter;
+    const vf = [scaleFilter, effectFilter, `ass='${escapedAss}':fontsdir='${escapedFonts}'`]
+      .filter(Boolean)
+      .join(',');
 
     const ffmpeg = getFfmpegPath();
     const args = [

@@ -299,6 +299,7 @@ export default {
       return json({
         valid: true,
         tier: record.tier,
+        email: record.email,
         instance_id: machineId,
       });
     }
@@ -328,6 +329,7 @@ export default {
       return json({
         valid: true,
         tier: record.tier,
+        email: record.email,
         instance_id: instanceId,
       });
     }

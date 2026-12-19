@@ -28,6 +28,7 @@ import {
 } from '../../shared/types';
 import { CAPTION_PRESETS } from '../../shared/presets';
 import { CAPTION_ANIMATIONS } from '../../shared/animations';
+import { VIDEO_EFFECTS, getVideoEffect } from '../../shared/videoEffects';
 import { BUNDLED_FONTS } from '../../shared/fonts';
 import { SUPPORTED_LANGUAGES } from '../../shared/languages';
 import { formatTime, toMediaUrl } from '../utils/format';
@@ -399,6 +400,7 @@ export const EditorView: React.FC<EditorViewProps> = ({
                 ref={videoRef}
                 src={toMediaUrl(media.filePath)}
                 className="max-h-full max-w-full object-contain"
+                style={{ filter: getVideoEffect(style.videoEffect).cssFilter }}
                 onPlay={() => setIsPlaying(true)}
                 onPause={() => setIsPlaying(false)}
                 onTimeUpdate={() => {
@@ -773,14 +775,14 @@ export const EditorView: React.FC<EditorViewProps> = ({
                 </div>
               </div>
 
-              {/* 20 Animation Effects */}
-              <div>
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-2">
-                  Animation Effect (20)
-                </h3>
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-1.5">
-                  {CAPTION_ANIMATIONS.map((anim) => {
-                    const activeAnim =
+              {/* Text Animation & Video Effect Dropdowns */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-medium text-zinc-400 mb-1.5">
+                    Text Animation Effect (20)
+                  </label>
+                  <select
+                    value={
                       style.animation ??
                       (style.presetId === 'pop-in'
                         ? 'pop-in'
@@ -788,23 +790,44 @@ export const EditorView: React.FC<EditorViewProps> = ({
                           ? 'typewriter'
                           : style.presetId === 'karaoke'
                             ? 'karaoke-fill'
-                            : 'none');
-                    const isSelected = activeAnim === anim.id;
-                    return (
-                      <button
-                        key={anim.id}
-                        title={anim.description}
-                        onClick={() => onChangeStyle({ ...style, animation: anim.id })}
-                        className={`px-2.5 py-2 rounded-lg text-left border transition-colors ${
-                          isSelected
-                            ? 'bg-indigo-600 text-white border-indigo-500'
-                            : 'bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-800 hover:border-indigo-500/50'
-                        }`}
-                      >
-                        <div className="text-[11px] font-semibold truncate">{anim.name}</div>
-                      </button>
-                    );
-                  })}
+                            : 'none')
+                    }
+                    onChange={(e) =>
+                      onChangeStyle({
+                        ...style,
+                        animation: e.target.value as CaptionStyle['animation'],
+                      })
+                    }
+                    className="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg px-2.5 py-2 text-xs text-zinc-900 dark:text-zinc-100"
+                  >
+                    {CAPTION_ANIMATIONS.map((anim) => (
+                      <option key={anim.id} value={anim.id}>
+                        {anim.name} — {anim.description}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-medium text-zinc-400 mb-1.5">
+                    Video Effect / Filter
+                  </label>
+                  <select
+                    value={style.videoEffect ?? 'none'}
+                    onChange={(e) =>
+                      onChangeStyle({
+                        ...style,
+                        videoEffect: e.target.value as CaptionStyle['videoEffect'],
+                      })
+                    }
+                    className="w-full bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg px-2.5 py-2 text-xs text-zinc-900 dark:text-zinc-100"
+                  >
+                    {VIDEO_EFFECTS.map((ef) => (
+                      <option key={ef.id} value={ef.id}>
+                        {ef.name}
+                      </option>
+                    ))}
+                  </select>
                 </div>
               </div>
 

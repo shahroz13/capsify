@@ -18,6 +18,18 @@ export type CaptionPresetId =
   | 'two-line-classic'
   | 'subtitle-bar';
 
+export type VideoEffectId =
+  | 'none'
+  | 'cinematic'
+  | 'warm'
+  | 'cool'
+  | 'bw'
+  | 'vivid'
+  | 'vintage'
+  | 'dark-mood'
+  | 'high-contrast'
+  | 'soft-glow';
+
 export type CaptionPosition = 'top' | 'middle' | 'bottom' | 'custom';
 
 export type CaptionAnimationId =
@@ -81,6 +93,7 @@ export interface CaptionStyle {
   uppercase: boolean;
   emoji: boolean;
   animation?: CaptionAnimationId;
+  videoEffect?: VideoEffectId;
 }
 
 export interface CaptionPreset {
@@ -160,6 +173,7 @@ export interface ModelDownloadProgress {
 
 export interface LicenseState {
   tier: LicenseTier;
+  email: string | null;
   maskedKey: string | null;
   rawKeyForCopy: string | null;
   instanceId: string | null;

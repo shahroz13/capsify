@@ -337,6 +337,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                   <div className="font-semibold text-emerald-400">
                     Key: {license.maskedKey}
                   </div>
+                  {license.email && (
+                    <div className="text-zinc-300 mt-0.5">
+                      Activated Email: <span className="font-medium">{license.email}</span>
+                    </div>
+                  )}
                   {license.offlineGraceUntil && (
                     <div className="text-zinc-400 mt-0.5">
                       Offline grace valid until{' '}
