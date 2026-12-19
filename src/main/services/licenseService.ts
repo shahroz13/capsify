@@ -26,8 +26,13 @@ function getSupportEmail(): string {
   return process.env.CAPSIFY_SUPPORT_EMAIL || 'support@capsify.app';
 }
 
+const DEFAULT_LICENSE_WORKER_URL = 'https://capsify-license-worker.shahroz76900.workers.dev';
+
 function getPortalUrl(): string {
-  return process.env.CAPSIFY_PORTAL_URL || 'https://app.lemonsqueezy.com/my-orders';
+  return (
+    process.env.CAPSIFY_PORTAL_URL ||
+    'https://billing.stripe.com/p/login/test_00w00l7Uh2Qo8p98iu3AY00'
+  );
 }
 
 interface EncryptedLicensePayload {
@@ -319,7 +324,7 @@ class StripeWorkerProvider implements LicenseProvider {
   name = 'StripeWorker';
 
   private getBaseUrl(): string | null {
-    const raw = process.env.CAPSIFY_LICENSE_API_URL?.trim();
+    const raw = (process.env.CAPSIFY_LICENSE_API_URL || DEFAULT_LICENSE_WORKER_URL).trim();
     if (!raw) return null;
     return raw.replace(/\/+$/, '').replace(/\/v1\/licenses\/(activate|validate|deactivate)$/, '');
   }
@@ -452,11 +457,7 @@ function getProviders(): LicenseProvider[] {
   if (isMockLicenseMode()) {
     return [new MockLicenseProvider()];
   }
-  const hasWorkerUrl = Boolean(process.env.CAPSIFY_LICENSE_API_URL?.trim());
-  if (hasWorkerUrl) {
-    return [new StripeWorkerProvider(), new LemonSqueezyProvider()];
-  }
-  return [new LemonSqueezyProvider()];
+  return [new StripeWorkerProvider(), new LemonSqueezyProvider()];
 }
 
 export function getLicenseState(): LicenseState {
