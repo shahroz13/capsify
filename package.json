@@ -1,6 +1,6 @@
 {
   "name": "capsify",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "English-first offline AI auto-captions for Shorts, TikTok, and Reels creators",
   "main": "dist-electron/main/main.js",
   "author": "Capsify",

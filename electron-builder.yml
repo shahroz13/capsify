@@ -52,3 +52,4 @@ publish:
   provider: github
   owner: shahroz13
   repo: capsify
+  releaseType: release
