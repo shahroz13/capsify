@@ -370,7 +370,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               <form onSubmit={handleActivate} className="flex gap-2">
                 <input
                   type="text"
-                  placeholder="Enter your license key (e.g. Lemon Squeezy UUID)..."
+                  placeholder="Enter your license key (CAPS-XXXX-XXXX-XXXX-XXXX)..."
                   value={licenseInput}
                   onChange={(e) => setLicenseInput(e.target.value)}
                   className="flex-1 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-lg px-3 py-2 text-sm font-mono text-zinc-100"

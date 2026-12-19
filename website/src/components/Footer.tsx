@@ -67,7 +67,7 @@ export const Footer: React.FC = () => {
       </div>
 
       <div className="border-t border-zinc-200 dark:border-zinc-800/80 py-5 px-4 text-center text-xs text-zinc-500">
-        © {new Date().getFullYear()} Capsify. All rights reserved. Payments processed by Lemon Squeezy (Merchant of Record).
+        © {new Date().getFullYear()} Capsify. All rights reserved. Payments processed securely by Stripe.
       </div>
     </footer>
   );

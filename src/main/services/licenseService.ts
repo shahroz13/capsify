@@ -315,44 +315,89 @@ class LemonSqueezyProvider implements LicenseProvider {
   }
 }
 
-class CustomFallbackProvider implements LicenseProvider {
-  name = 'CustomFallback';
+class StripeWorkerProvider implements LicenseProvider {
+  name = 'StripeWorker';
+
+  private getBaseUrl(): string | null {
+    const raw = process.env.CAPSIFY_LICENSE_API_URL?.trim();
+    if (!raw) return null;
+    return raw.replace(/\/+$/, '').replace(/\/v1\/licenses\/(activate|validate|deactivate)$/, '');
+  }
 
   async activate(key: string, machineHash: string): Promise<ProviderResult> {
-    const apiUrl = process.env.CAPSIFY_LICENSE_API_URL;
-    if (!apiUrl) return { ok: false, reachable: false, error: 'No fallback URL configured.' };
+    const baseUrl = this.getBaseUrl();
+    if (!baseUrl) return { ok: false, reachable: false, error: 'License worker URL not configured.' };
     try {
-      const res = await fetch(apiUrl, {
+      const res = await fetch(`${baseUrl}/v1/licenses/activate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ license_key: key, machine_id: machineHash, max_machines: 2 }),
+        body: JSON.stringify({ license_key: key, machine_id: machineHash }),
       });
       const data = (await res.json().catch(() => ({}))) as {
         valid?: boolean;
         tier?: LicenseTier;
+        instance_id?: string;
         error?: string;
       };
       if (!res.ok || !data.valid) {
-        return { ok: false, reachable: true, error: data.error || 'Fallback validation failed.' };
+        return {
+          ok: false,
+          reachable: true,
+          error: data.error || 'License key is invalid or inactive.',
+        };
       }
-      return { ok: true, reachable: true, tier: data.tier || 'pro', instanceId: machineHash };
+      return {
+        ok: true,
+        reachable: true,
+        tier: data.tier || 'pro',
+        instanceId: data.instance_id || machineHash,
+      };
     } catch {
-      return { ok: false, reachable: false, error: 'Fallback server unreachable.' };
+      return { ok: false, reachable: false, error: 'License server unreachable.' };
     }
   }
 
   async validate(key: string, instanceId: string): Promise<ProviderResult> {
-    return this.activate(key, instanceId);
+    const baseUrl = this.getBaseUrl();
+    if (!baseUrl) return { ok: false, reachable: false };
+    try {
+      const res = await fetch(`${baseUrl}/v1/licenses/validate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ license_key: key, instance_id: instanceId }),
+      });
+      const data = (await res.json().catch(() => ({}))) as {
+        valid?: boolean;
+        tier?: LicenseTier;
+        instance_id?: string;
+        error?: string;
+      };
+      if (!res.ok || !data.valid) {
+        return {
+          ok: false,
+          reachable: true,
+          error: data.error || 'License is no longer valid.',
+        };
+      }
+      return {
+        ok: true,
+        reachable: true,
+        tier: data.tier || 'pro',
+        instanceId: data.instance_id || instanceId,
+      };
+    } catch {
+      return { ok: false, reachable: false, error: 'Offline' };
+    }
   }
 
   async deactivate(key: string, instanceId: string): Promise<ProviderResult> {
-    const url = process.env.CAPSIFY_LICENSE_DEACTIVATE_URL;
-    if (!url) return { ok: false, reachable: false };
+    const baseUrl = this.getBaseUrl();
+    if (!baseUrl) return { ok: false, reachable: false };
     try {
-      await fetch(url, {
+      await fetch(`${baseUrl}/v1/licenses/deactivate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ license_key: key, machine_id: instanceId }),
+        body: JSON.stringify({ license_key: key, instance_id: instanceId }),
       });
       return { ok: true, reachable: true };
     } catch {
@@ -407,7 +452,11 @@ function getProviders(): LicenseProvider[] {
   if (isMockLicenseMode()) {
     return [new MockLicenseProvider()];
   }
-  return [new LemonSqueezyProvider(), new CustomFallbackProvider()];
+  const hasWorkerUrl = Boolean(process.env.CAPSIFY_LICENSE_API_URL?.trim());
+  if (hasWorkerUrl) {
+    return [new StripeWorkerProvider(), new LemonSqueezyProvider()];
+  }
+  return [new LemonSqueezyProvider()];
 }
 
 export function getLicenseState(): LicenseState {

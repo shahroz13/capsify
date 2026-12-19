@@ -27,12 +27,11 @@ export default function PrivacyPage() {
       <section className="space-y-2">
         <h2 className="text-lg font-bold text-zinc-900 dark:text-white">2. License Verification</h2>
         <p>
-          If you purchase a Lite or Pro license, payments are processed by{' '}
-          <strong>Lemon Squeezy</strong> (our Merchant of Record). When you activate or verify a
-          license key, the desktop app contacts Lemon Squeezy&apos;s license API solely to validate
-          your key and bind it to a hashed machine identifier (up to 2 devices per key). Your
-          license key and instance ID are encrypted locally using Windows{' '}
-          <code>safeStorage</code>.
+          If you purchase a Lite or Pro license, payments are processed securely by{' '}
+          <strong>Stripe</strong>. When you activate or verify a license key, the desktop app
+          contacts our license verification server solely to validate your key and bind it to a
+          hashed machine identifier (up to 2 devices per key). Your license key and instance ID
+          are encrypted locally using Windows <code>safeStorage</code>.
         </p>
       </section>
 

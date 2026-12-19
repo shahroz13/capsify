@@ -31,12 +31,12 @@ Production-ready marketing website for **Capsify** (Windows offline AI caption d
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical production URL (e.g. `https://capsify.app`) |
 | `NEXT_PUBLIC_SUPPORT_EMAIL` | Support email shown in footer, legal, and support pages |
-| `NEXT_PUBLIC_CHECKOUT_LITE_URL` | Lemon Squeezy checkout URL for Lite ($19) |
-| `NEXT_PUBLIC_CHECKOUT_PRO_URL` | Lemon Squeezy checkout URL for Pro ($39) |
+| `NEXT_PUBLIC_CHECKOUT_LITE_URL` | Stripe Payment Link URL for Lite ($19) |
+| `NEXT_PUBLIC_CHECKOUT_PRO_URL` | Stripe Payment Link URL for Pro ($39) |
 | `NEXT_PUBLIC_DOWNLOAD_URL` | Direct GitHub Releases `.exe` installer download URL |
 | `NEXT_PUBLIC_DEMO_VIDEO_URL` | Optional YouTube embed URL or `.mp4` URL for the demo player |
 | `NEXT_PUBLIC_APP_VERSION` | Current app version (e.g. `1.0.0`) |
-| `NEXT_PUBLIC_PORTAL_URL` | Lemon Squeezy customer portal URL (`https://app.lemonsqueezy.com/my-orders`) |
+| `NEXT_PUBLIC_PORTAL_URL` | Stripe Customer Portal URL |
 | `NEXT_PUBLIC_LAUNCH_OFFER` | Set `true` to show "Launch price" badge on pricing cards |
 | `NEXT_PUBLIC_ENABLE_VERCEL_ANALYTICS` | Set `true` to enable Vercel Analytics |
 

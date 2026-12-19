@@ -138,7 +138,7 @@ export const PricingSection: React.FC = () => {
       </div>
 
       <p className="text-center text-xs text-zinc-500 mt-6">
-        {SITE_CONFIG.updatesNote} • Payments processed securely by Lemon Squeezy (Merchant of Record).
+        {SITE_CONFIG.updatesNote} • Payments processed securely by Stripe.
       </p>
     </section>
   );

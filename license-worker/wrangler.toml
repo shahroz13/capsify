@@ -1,0 +1,13 @@
+name = "capsify-license-worker"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+
+[[kv_namespaces]]
+binding = "LICENSES"
+id = "7d6f5177b21246b8b3adc58156e7b2e9"
+
+[vars]
+SUPPORT_EMAIL = "support@capsify.app"
+FROM_EMAIL = "Capsify <onboarding@resend.dev>"
+STRIPE_PRICE_LITE = "price_1UoFptQ1ywsqH6XcNQHxrnxh"
+STRIPE_PRICE_PRO = "price_1UoFqFQ1ywsqH6XcaPKBcCMK"

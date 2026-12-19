@@ -38,8 +38,8 @@ export default function RefundPage() {
           >
             {SITE_CONFIG.supportEmail}
           </a>{' '}
-          with your <strong>Lemon Squeezy order number</strong> and a brief description of the
-          issue. Refunds are processed via Lemon Squeezy (Merchant of Record).
+          with your <strong>Stripe receipt / order email</strong> and a brief description of the
+          issue. Refunds are processed back to your original payment method via Stripe.
         </p>
       </section>
 

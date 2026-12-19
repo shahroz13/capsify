@@ -123,7 +123,7 @@ export default function DownloadPage() {
         <ol className="list-decimal list-inside space-y-1.5 text-sm text-zinc-600 dark:text-zinc-400">
           <li>Open Capsify and click <strong>Settings</strong> in the bottom-left sidebar.</li>
           <li>Scroll to <strong>License &amp; Activation</strong>.</li>
-          <li>Paste the license key from your Lemon Squeezy receipt email and click <strong>Activate</strong>.</li>
+          <li>Paste the license key from your purchase email and click <strong>Activate</strong>.</li>
         </ol>
         <div className="pt-2 flex items-center gap-2 text-xs text-zinc-500">
           <CheckCircle2 className="w-4 h-4 text-emerald-500" />

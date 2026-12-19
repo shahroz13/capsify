@@ -34,6 +34,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           CAPSIFY_GH_OWNER: shahroz13
           CAPSIFY_GH_REPO: capsify
+          CAPSIFY_LICENSE_API_URL: https://capsify-license-worker.shahroz76900.workers.dev
         run: |
           npm run build
           npx electron-builder --win --config electron-builder.yml --publish always

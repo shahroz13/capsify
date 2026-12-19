@@ -26,10 +26,10 @@ export default function TermsPage() {
       </section>
 
       <section className="space-y-2">
-        <h2 className="text-lg font-bold text-zinc-900 dark:text-white">2. Merchant of Record</h2>
+        <h2 className="text-lg font-bold text-zinc-900 dark:text-white">2. Payment Processing</h2>
         <p>
-          All orders and payments are processed by <strong>Lemon Squeezy</strong> as Merchant of
-          Record, who handles billing, tax collection, and receipts.
+          All orders and payments are processed securely by <strong>Stripe</strong>, who handles
+          checkout, receipts, and payment security.
         </p>
       </section>
 

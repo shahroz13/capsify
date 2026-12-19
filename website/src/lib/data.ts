@@ -133,7 +133,7 @@ export function getFaqItems(portalUrl: string): FaqItem[] {
     {
       question: 'I lost my license key — how do I recover it?',
       answer:
-        'You can view all your orders and retrieve your license key anytime in the Lemon Squeezy customer portal.',
+        'Check your purchase confirmation email or open the customer billing portal to manage your order and recover your key.',
       link: { label: 'Open Customer Portal', href: portalUrl, external: true },
     },
     {
