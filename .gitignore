@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-electron/
+release/
+*.log
+.env
+!.env.example
+temp/
+resources/models/*.bin
+resources/whisper/
+website/node_modules/
+website/.next/
+website/.vercel/
+website/out/

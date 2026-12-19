@@ -1,0 +1,39 @@
+name: Build and Release Capsify
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch Whisper binary, models, and fonts
+        shell: pwsh
+        run: powershell -ExecutionPolicy Bypass -File scripts/fetch-assets.ps1
+
+      - name: Build and publish Windows NSIS installer
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CAPSIFY_GH_OWNER: shahroz13
+          CAPSIFY_GH_REPO: capsify
+        run: |
+          npm run build
+          npx electron-builder --win --config electron-builder.yml --publish always

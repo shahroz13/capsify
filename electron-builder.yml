@@ -1,0 +1,54 @@
+appId: com.capsify.app
+productName: Capsify
+copyright: Copyright © 2026 Capsify
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+  - "!node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}"
+  - "!node_modules/*/{test,__tests__,tests,powered-test,example,examples}"
+  - "!node_modules/*.d.ts"
+  - "!node_modules/.bin"
+asarUnpack:
+  - node_modules/ffmpeg-static/**
+  - node_modules/ffprobe-static/**
+extraResources:
+  - from: resources/whisper
+    to: whisper
+    filter:
+      - "**/*"
+  - from: resources/models
+    to: models
+    filter:
+      - "ggml-tiny.bin"
+      - "ggml-base.bin"
+  - from: resources/fonts
+    to: fonts
+    filter:
+      - "*.ttf"
+      - "*.otf"
+  - from: resources/samples
+    to: samples
+    filter:
+      - "*.mp4"
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: "Capsify-Setup-${version}.exe"
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  perMachine: false
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Capsify
+publish:
+  provider: github
+  owner: shahroz13
+  repo: capsify
